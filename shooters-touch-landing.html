@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shooter's Touch Creative | Video That Converts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #060608;
+      --bg2:      #0c0c0e;
+      --bg3:      #111114;
+      --text:     #f5f5f7;
+      --muted:    #86868b;
+      --dim:      #3d3d40;
+      --orange:   #f97316;
+      --orange-glow: rgba(249,115,22,0.25);
+      --border:   rgba(255,255,255,0.07);
+      --border-hover: rgba(249,115,22,0.35);
+      --radius-sm: 12px;
+      --radius:   20px;
+      --radius-lg: 32px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── FADE UP ON SCROLL ── */
+    .fade { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .fade.in { opacity: 1; transform: none; }
+    .fade-delay-1 { transition-delay: .1s; }
+    .fade-delay-2 { transition-delay: .2s; }
+    .fade-delay-3 { transition-delay: .3s; }
+    .fade-delay-4 { transition-delay: .4s; }
+    .fade-delay-5 { transition-delay: .5s; }
+    .fade-delay-6 { transition-delay: .6s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── LABEL ── */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+    .label-dot {
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      padding: 18px 40px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary:hover {
+      background: #e8660a;
+      transform: scale(1.025);
+      box-shadow: 0 8px 32px var(--orange-glow);
+    }
+    .btn-primary svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 28px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
+
+    /* ─────────────────────────────────────
+       1. HERO
+    ───────────────────────────────────── */
+    #hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* radial glow behind hero text */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 60%, rgba(249,115,22,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 50% 10%, rgba(255,255,255,.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      height: 36px;
+      margin-bottom: 56px;
+      opacity: .95;
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 {
+      font-size: clamp(38px, 6.5vw, 72px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+      max-width: 820px;
+      margin: 0 auto 28px;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #ffffff 30%, #a1a1a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-h1 .accent { color: var(--orange); -webkit-text-fill-color: var(--orange); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    /* pain tag strip */
+    .pain-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 56px;
+      max-width: 700px;
+    }
+    .pain-tag {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 100px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: -.005em;
+    }
+    .pain-tag.bad {
+      background: rgba(239,68,68,.06);
+      border-color: rgba(239,68,68,.2);
+      color: #f87171;
+    }
+
+    /* ─────────────────────────────────────
+       2. BRANDS TICKER
+    ───────────────────────────────────── */
+    #brands {
+      padding: 80px 0;
+      overflow: hidden;
+    }
+    .brands-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .ticker-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    /* fade edges */
+    .ticker-wrap::before,
+    .ticker-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ticker-wrap::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+    .ticker-wrap::after  { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      margin: 0 8px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: default;
+      transition: border-color .25s, color .25s;
+    }
+    .brand-pill:hover { border-color: var(--border-hover); color: var(--text); }
+    .brand-pill-dot {
+      width: 7px; height: 7px;
+      background: var(--orange);
+      border-radius: 50%;
+      opacity: .6;
+    }
+
+    /* ─────────────────────────────────────
+       3. PREVIOUS WORK
+    ───────────────────────────────────── */
+    #work {
+      padding: 100px 0;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-h2 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 16px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .video-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    }
+    .video-thumb {
+      aspect-ratio: 16/9;
+      background: var(--bg3);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    /* subtle noise bg for video placeholder */
+    .video-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(249,115,22,.06) 0%, transparent 70%);
+    }
+    .play-circle {
+      width: 56px; height: 56px;
+      background: rgba(249,115,22,.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      transition: transform .2s, background .2s;
+    }
+    .video-card:hover .play-circle {
+      transform: scale(1.12);
+      background: var(--orange);
+    }
+    .play-circle svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+    .video-card-body {
+      padding: 20px 22px;
+    }
+    .video-brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .video-brand-type {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─────────────────────────────────────
+       4. VSL STORY
+    ───────────────────────────────────── */
+    #story {
+      padding: 120px 0;
+      background: var(--bg2);
+    }
+
+    .story-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .story-kicker {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+    .story-kicker em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .story-body p {
+      font-size: 18px;
+      line-height: 1.75;
+      color: #c8c8cc;
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+    .story-body p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .story-body .pullquote {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.45;
+      color: var(--text);
+      border-left: 3px solid var(--orange);
+      padding-left: 24px;
+      margin: 40px 0;
+    }
+    .story-body .revelation {
+      background: rgba(249,115,22,.07);
+      border: 1px solid rgba(249,115,22,.2);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      font-size: 18px;
+      line-height: 1.65;
+      color: #e8c5a0;
+      margin: 36px 0;
+      font-weight: 500;
+    }
+
+    /* ─────────────────────────────────────
+       5. BENEFITS
+    ───────────────────────────────────── */
+    #benefits {
+      padding: 120px 0;
+    }
+
+    .benefits-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .benefits-left .section-h2 { text-align: left; }
+    .benefits-left .section-sub { text-align: left; margin: 16px 0 0; }
+
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .benefit-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .benefit-icon {
+      width: 28px; height: 28px;
+      background: rgba(249,115,22,.12);
+      border: 1px solid rgba(249,115,22,.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .benefit-icon svg { width: 14px; height: 14px; stroke: var(--orange); fill: none; stroke-width: 2.5; }
+    .benefit-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #c8c8cc;
+    }
+    .benefit-text strong { color: var(--text); font-weight: 600; }
+
+    /* ─────────────────────────────────────
+       6. NOT FOR
+    ───────────────────────────────────── */
+    #not-for {
+      padding: 120px 0;
+      background: var(--bg2);
+    }
+
+    .not-for-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .not-for-card {
+      background: var(--bg);
+      border: 1px solid rgba(239,68,68,.12);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-color .25s;
+    }
+    .not-for-card:hover { border-color: rgba(239,68,68,.28); }
+    .x-icon {
+      width: 28px; height: 28px;
+      background: rgba(239,68,68,.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .x-icon svg { width: 14px; height: 14px; stroke: #f87171; fill: none; stroke-width: 2.5; }
+    .not-for-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #a1a1a6;
+    }
+    .not-for-text strong { color: var(--text); font-weight: 600; }
+
+    /* ─────────────────────────────────────
+       7. TESTIMONIALS
+    ───────────────────────────────────── */
+    #testimonials {
+      padding: 120px 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 64px;
+    }
+    .testi-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .testi-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+    .testi-video {
+      aspect-ratio: 4/3;
+      background: var(--bg3);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .testi-video::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(249,115,22,.05) 0%, transparent 70%);
+    }
+    .play-circle-sm {
+      width: 44px; height: 44px;
+      background: rgba(249,115,22,.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      transition: transform .2s, background .2s;
+    }
+    .testi-card:hover .play-circle-sm {
+      transform: scale(1.1);
+      background: var(--orange);
+    }
+    .play-circle-sm svg { width: 17px; height: 17px; fill: #fff; margin-left: 2px; }
+
+    .testi-body { padding: 22px 24px; }
+    .testi-quote {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .testi-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .testi-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ─────────────────────────────────────
+       8. FINAL CTA
+    ───────────────────────────────────── */
+    #cta-final {
+      padding: 140px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(249,115,22,.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      max-width: 740px;
+      margin: 0 auto 24px;
+    }
+    .cta-h2 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+    .cta-sub {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 500px;
+      margin: 0 auto 48px;
+    }
+    .cta-ps {
+      margin-top: 32px;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .cta-ps strong { color: #f87171; font-style: normal; font-weight: 600; }
+
+    /* ─────────────────────────────────────
+       9. FAQ
+    ───────────────────────────────────── */
+    #faq {
+      padding: 100px 0 120px;
+      background: var(--bg2);
+    }
+    .faq-list { margin-top: 56px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      list-style: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: color .2s;
+    }
+    .faq-q:hover { color: #e8e8ea; }
+    .faq-q::marker { display: none; }
+    .faq-plus {
+      width: 28px; height: 28px;
+      background: var(--bg3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background .2s, transform .3s;
+    }
+    .faq-plus svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2.5; transition: stroke .2s; }
+    .faq-item.open .faq-plus { background: rgba(249,115,22,.15); transform: rotate(45deg); }
+    .faq-item.open .faq-plus svg { stroke: var(--orange); }
+
+    .faq-a {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .4s cubic-bezier(.25,.1,.25,1);
+    }
+    .faq-a-inner {
+      padding: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .faq-a-inner strong { color: var(--text); font-weight: 500; }
+
+    /* ─────────────────────────────────────
+       10. FOOTER
+    ───────────────────────────────────── */
+    footer {
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    footer img { height: 28px; opacity: .7; }
+    .footer-text {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+    .footer-text a { color: var(--muted); text-decoration: none; }
+    .footer-text a:hover { color: var(--text); }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .benefits-layout { grid-template-columns: 1fr; gap: 48px; }
+      .not-for-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: 34px; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-ghost { width: 100%; justify-content: center; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     1. HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <img
+    class="hero-logo fade"
+    src="https://images.squarespace-cdn.com/content/v1/689642126b40904821971182/285bf127-f62b-4a18-9edd-d65f2eb5637e/ST_Wordmark_White.png"
+    alt="Shooter's Touch Creative"
+    loading="eager"
+    onerror="this.outerHTML='<div style=\'font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:56px;color:#f5f5f7\'>Shooter\'s Touch Creative</div>'"
+  />
+
+  <p class="hero-eyebrow fade fade-delay-1">Strategy-Driven Content With a Shooter's Touch</p>
+
+  <h1 class="hero-h1 fade fade-delay-2">
+    How We Create Videos That Don't Just <em>Look Great</em>—But Actually
+    <span class="accent"> Drive Sales</span>
+  </h1>
+
+  <p class="hero-sub fade fade-delay-3">
+    Most business owners invest in video content that <strong>gets views but fails to convert into revenue.</strong>
+    We craft high-impact videos designed to attract, engage, and turn viewers into paying customers.
+  </p>
+
+  <div class="hero-cta fade fade-delay-4">
+    <a href="#cta-final" class="btn-primary">
+      Book a Free Strategy Call
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#work" class="btn-ghost">See Our Work</a>
+  </div>
+
+  <!-- Pain point tags -->
+  <div class="pain-strip fade fade-delay-5">
+    <span class="pain-tag bad">Views ≠ Revenue</span>
+    <span class="pain-tag bad">Pretty videos, no strategy</span>
+    <span class="pain-tag bad">Budget wasted on content that doesn't work</span>
+    <span class="pain-tag">We fix all of this</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     2. BRANDS TICKER
+═══════════════════════════════════════ -->
+<section id="brands">
+  <p class="brands-label fade">Brands we've worked with</p>
+  <div class="ticker-wrap">
+    <div class="ticker-track" aria-hidden="true">
+      <!-- Set A -->
+      <div class="brand-pill"><span class="brand-pill-dot"></span>Enhance Athletics</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>The Puso Foundation</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>MVM Training</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>Deyemensional</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>Elevation Fitness</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>SyCuts Barber Studio</div>
+      <!-- Set B (duplicate for seamless loop) -->
+      <div class="brand-pill"><span class="brand-pill-dot"></span>Enhance Athletics</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>The Puso Foundation</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>MVM Training</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>Deyemensional</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>Elevation Fitness</div>
+      <div class="brand-pill"><span class="brand-pill-dot"></span>SyCuts Barber Studio</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     3. PREVIOUS WORK
+═══════════════════════════════════════ -->
+<section id="work">
+  <div class="container-wide">
+    <div class="section-header fade">
+      <div class="label"><span class="label-dot"></span>Portfolio</div>
+      <h2 class="section-h2">Previous Work</h2>
+      <p class="section-sub">Videos built to perform — not just to impress.</p>
+    </div>
+    <div class="work-grid">
+      <div class="video-card fade fade-delay-1">
+        <div class="video-thumb">
+          <div class="play-circle">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-card-body">
+          <div class="video-brand-name">Enhance Athletics</div>
+          <div class="video-brand-type">Brand Video · Ad Creative</div>
+        </div>
+      </div>
+      <div class="video-card fade fade-delay-2">
+        <div class="video-thumb">
+          <div class="play-circle">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-card-body">
+          <div class="video-brand-name">MVM Training</div>
+          <div class="video-brand-type">Brand Video · Social Content</div>
+        </div>
+      </div>
+      <div class="video-card fade fade-delay-3">
+        <div class="video-thumb">
+          <div class="play-circle">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-card-body">
+          <div class="video-brand-name">Elevation Fitness</div>
+          <div class="video-brand-type">Ad Creative · Reels</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     4. VSL STORY
+═══════════════════════════════════════ -->
+<section id="story">
+  <div class="story-inner">
+    <div class="label fade"><span class="label-dot"></span>The Story</div>
+    <h2 class="story-kicker fade fade-delay-1">
+      The moment I realized why most businesses<br>
+      <em>struggle with video marketing…</em>
+    </h2>
+
+    <div class="story-body">
+      <p class="fade fade-delay-2">
+        For years, I thought high-quality videos were the key to standing out. The better the visuals, the more customers a business would attract.
+      </p>
+      <p class="fade fade-delay-2">
+        So I focused on making the best videos possible—<strong>crisp edits, cinematic shots, high production value.</strong>
+      </p>
+      <p class="fade">
+        But then I noticed something… some businesses were getting insane results from video, while others saw nothing change.
+      </p>
+
+      <div class="pullquote fade">
+        Why do some videos generate customers on autopilot, while others just sit there collecting views?
+      </div>
+
+      <p class="fade">
+        I started studying the companies that were actually winning with video. Turns out, it wasn't about the quality of the content—<strong>it was about the strategy behind it.</strong>
+      </p>
+
+      <div class="revelation fade">
+        That's when I realized: Video isn't just about looking good. It's about converting viewers into buyers.
+      </div>
+
+      <p class="fade">
+        It didn't matter how "great" a video was if it wasn't built to drive action.
+      </p>
+      <p class="fade">
+        So I stopped thinking like a filmmaker and started thinking like a business owner—<strong>focusing on the systems that turn video into a sales machine.</strong>
+      </p>
+      <p class="fade">
+        The big revelation? It's not about more content. It's about <strong>the right content that turns views into revenue.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     5. BENEFITS
+═══════════════════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <div class="benefits-layout">
+      <div class="benefits-left">
+        <div class="label fade"><span class="label-dot"></span>What You Get</div>
+        <h2 class="section-h2 fade fade-delay-1">Turn Your Content Into a Sales Machine</h2>
+        <p class="section-sub fade fade-delay-2">Strategic videos that generate leads and revenue—not just likes and comments.</p>
+      </div>
+      <div class="benefits-list">
+        <div class="benefit-item fade fade-delay-1">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p class="benefit-text">The exact system <strong>top businesses use to convert viewers into customers</strong> without guesswork.</p>
+        </div>
+        <div class="benefit-item fade fade-delay-2">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p class="benefit-text">How to position your brand as <strong>the go-to authority</strong> so ideal clients come to you.</p>
+        </div>
+        <div class="benefit-item fade fade-delay-3">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p class="benefit-text">A video strategy <strong>built for sales, not vanity metrics</strong>—ensuring your content actually moves the needle.</p>
+        </div>
+        <div class="benefit-item fade fade-delay-4">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p class="benefit-text">A proven process to <strong>increase conversions, boost engagement, and drive predictable revenue</strong> through video.</p>
+        </div>
+        <div class="benefit-item fade fade-delay-5">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <p class="benefit-text">Stop wasting budget on content that doesn't work—<strong>get videos designed to scale your business.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     6. NOT FOR
+═══════════════════════════════════════ -->
+<section id="not-for">
+  <div class="container">
+    <div class="section-header fade">
+      <div class="label" style="justify-content:center; color:#f87171;">
+        <span style="width:6px;height:6px;background:#f87171;border-radius:50%;display:inline-block;"></span>
+        Not For Everyone
+      </div>
+      <h2 class="section-h2">This Is NOT For</h2>
+      <p class="section-sub">We only work with businesses serious about using video to drive real growth.</p>
+    </div>
+    <div class="not-for-grid">
+      <div class="not-for-card fade fade-delay-1">
+        <div class="x-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <p class="not-for-text">Businesses looking for <strong>"pretty" videos with no strategy</strong> behind them.</p>
+      </div>
+      <div class="not-for-card fade fade-delay-2">
+        <div class="x-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <p class="not-for-text">Those <strong>unwilling to invest</strong> in high-converting video content that actually moves the needle.</p>
+      </div>
+      <div class="not-for-card fade fade-delay-3">
+        <div class="x-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <p class="not-for-text">Brands that <strong>don't want to stand out</strong> and position themselves as the authority in their industry.</p>
+      </div>
+      <div class="not-for-card fade fade-delay-4">
+        <div class="x-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        <p class="not-for-text">Business owners who want to <strong>keep relying on guesswork</strong> instead of a proven video strategy that delivers ROI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     7. TESTIMONIALS
+═══════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container-wide">
+    <div class="section-header fade">
+      <div class="label"><span class="label-dot"></span>Client Results</div>
+      <h2 class="section-h2">Hear it directly from our clients.</h2>
+      <p class="section-sub">Hear what our clients have to say. Our testimonials reflect the satisfaction our clients have in our services.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testi-card fade fade-delay-1">
+        <div class="testi-video">
+          <div class="play-circle-sm">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="testi-body">
+          <p class="testi-quote">"The best video service ever. I got so many leads and it actually worked."</p>
+          <p class="testi-name">Marlon Brown</p>
+          <p class="testi-role">Owner · Enhance Athletics</p>
+        </div>
+      </div>
+
+      <div class="testi-card fade fade-delay-2">
+        <div class="testi-video">
+          <div class="play-circle-sm">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="testi-body">
+          <p class="testi-quote">"The best video service ever. I got so many leads and it actually worked."</p>
+          <p class="testi-name">Robert Banez</p>
+          <p class="testi-role">Founder & CEO · The Puso Foundation</p>
+        </div>
+      </div>
+
+      <div class="testi-card fade fade-delay-3">
+        <div class="testi-video">
+          <div class="play-circle-sm">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="testi-body">
+          <p class="testi-quote">"The best video service ever. I got so many leads and it actually worked."</p>
+          <p class="testi-name">Chauncey Beckett</p>
+          <p class="testi-role">Owner · MVM Training</p>
+        </div>
+      </div>
+
+      <div class="testi-card fade fade-delay-4">
+        <div class="testi-video">
+          <div class="play-circle-sm">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="testi-body">
+          <p class="testi-quote">"The best video service ever. I got so many leads and it actually worked."</p>
+          <p class="testi-name">Khayri Denny</p>
+          <p class="testi-role">Owner · Deyemensional</p>
+        </div>
+      </div>
+
+      <div class="testi-card fade fade-delay-5">
+        <div class="testi-video">
+          <div class="play-circle-sm">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="testi-body">
+          <p class="testi-quote">"The best video service ever. I got so many leads and it actually worked."</p>
+          <p class="testi-name">David Martinez</p>
+          <p class="testi-role">Owner · Elevation Fitness</p>
+        </div>
+      </div>
+
+      <div class="testi-card fade fade-delay-6">
+        <div class="testi-video">
+          <div class="play-circle-sm">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="testi-body">
+          <p class="testi-quote">"The best video service ever. I got so many leads and it actually worked."</p>
+          <p class="testi-name">Josh Sy</p>
+          <p class="testi-role">Founder & Owner · SyCuts Barber Studio</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     8. FINAL CTA
+═══════════════════════════════════════ -->
+<section id="cta-final">
+  <div class="fade">
+    <div class="label" style="justify-content:center;"><span class="label-dot"></span>Ready to Scale?</div>
+  </div>
+  <h2 class="cta-h2 fade fade-delay-1">
+    Let's Create Video Content That <em>Drives Sales</em>—Starting Today
+  </h2>
+  <p class="cta-sub fade fade-delay-2">
+    Calls are limited. We only work with businesses that are serious about growth. Book your spot before it's gone.
+  </p>
+  <div class="fade fade-delay-3">
+    <a href="https://shooterstouch.co/contact" class="btn-primary" target="_blank" rel="noopener">
+      Book a Free Strategy Call
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <p class="cta-ps fade fade-delay-4">
+    <strong>P.S.</strong> Calls are in high demand, and we only work with businesses serious about growth. If you book a call and don't show up, you won't be able to reschedule.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     9. FAQ
+═══════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade">
+      <div class="label"><span class="label-dot"></span>FAQ</div>
+      <h2 class="section-h2">Common Questions</h2>
+      <p class="section-sub">Still have questions? We've answered some of the most common queries below to help you make an informed decision.</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          How quickly can you deliver video content?
+          <span class="faq-plus">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a" role="region">
+          <p class="faq-a-inner">Most projects are delivered within <strong>2–4 weeks</strong> from the discovery call, depending on scope and complexity. We'll set clear timelines before we begin so there are no surprises.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          What types of businesses do you work with?
+          <span class="faq-plus">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a" role="region">
+          <p class="faq-a-inner">We work with brands, service providers, fitness studios, non-profits, and entrepreneurs who are <strong>serious about using video to grow their business</strong>—not just collect views. If you want strategy behind your content, we're the right fit.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          Do I need a script or concept ready before we start?
+          <span class="faq-plus">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a" role="region">
+          <p class="faq-a-inner">Not at all. Our process includes <strong>strategy and scripting as part of every package.</strong> We handle the creative direction so you can focus on running your business. You just need to show up ready to grow.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          How is Shooter's Touch different from other video agencies?
+          <span class="faq-plus">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a" role="region">
+          <p class="faq-a-inner">Most agencies focus on aesthetics. <strong>We focus on outcomes.</strong> Every video we produce is built around a conversion strategy—so you're not just getting a great-looking video, you're getting a sales asset that works while you sleep.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          How do I get started?
+          <span class="faq-plus">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </div>
+        <div class="faq-a" role="region">
+          <p class="faq-a-inner">Click the <strong>"Book a Free Strategy Call"</strong> button above. We'll learn about your business, your goals, and whether we're the right fit. Calls are limited so spots go fast—don't wait.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     10. FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <img
+    src="https://images.squarespace-cdn.com/content/v1/689642126b40904821971182/285bf127-f62b-4a18-9edd-d65f2eb5637e/ST_Wordmark_White.png"
+    alt="Shooter's Touch Creative"
+    loading="lazy"
+    onerror="this.outerHTML='<span style=\'font-size:15px;font-weight:600;color:#3d3d40\'>Shooter\'s Touch Creative</span>'"
+  />
+  <p class="footer-text">
+    Shooter's Touch Creative&copy; 2025. All Rights Reserved. | Virginia, USA<br>
+    <a href="https://shooterstouch.co" target="_blank" rel="noopener">shooterstouch.co</a>
+    &nbsp;·&nbsp;
+    <a href="https://instagram.com/shooterstch" target="_blank" rel="noopener">@shooterstch</a>
+  </p>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JS: Scroll Fade + FAQ Accordion
+═══════════════════════════════════════ -->
+<script>
+  // ── Intersection Observer for .fade elements ──
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }),
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+  // ── FAQ Accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    function toggle() {
+      const item   = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-a').style.maxHeight = null;
+        openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+
+      // Open clicked (if it was closed)
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    btn.addEventListener('click', toggle);
+    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+</script>
+</body>
+</html>
